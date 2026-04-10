@@ -1,0 +1,40 @@
+{
+  "name": "fileinbox",
+  "version": "0.1.1",
+  "description": "CLI for the Fileinbox API — manage upload pages, responses, and file submissions",
+  "type": "module",
+  "bin": {
+    "fileinbox": "./bin/fileinbox.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts"
+  },
+  "keywords": [
+    "fileinbox",
+    "cli",
+    "file-upload"
+  ],
+  "author": "Christian Genco",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gxbvc/fileinbox-cli"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "dotenv": "^16.4.7",
+    "mime-types": "^2.1.35"
+  },
+  "devDependencies": {
+    "@types/mime-types": "^2.1.4",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}
