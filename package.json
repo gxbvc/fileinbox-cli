@@ -1,6 +1,6 @@
 {
   "name": "fileinbox",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "CLI for the Fileinbox API — manage upload pages, responses, and file submissions",
   "type": "module",
   "bin": {
@@ -13,7 +13,8 @@
   ],
   "scripts": {
     "build": "tsc",
-    "dev": "tsx src/cli.ts"
+    "dev": "tsx src/cli.ts",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "fileinbox",
@@ -28,7 +29,6 @@
   },
   "dependencies": {
     "commander": "^13.1.0",
-    "dotenv": "^16.4.7",
     "mime-types": "^2.1.35"
   },
   "devDependencies": {

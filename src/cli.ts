@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { createRequire } from "module";
 import { setPretty } from "./output.js";
 import { registerAuthCommands } from "./commands/auth.js";
 import { registerPagesCommands } from "./commands/pages.js";
@@ -8,12 +9,14 @@ import { registerSubmitCommand } from "./commands/submit.js";
 import { registerSendCommand } from "./commands/send.js";
 import { registerSharesCommands } from "./commands/shares.js";
 
+const { version } = createRequire(import.meta.url)("../package.json");
+
 const program = new Command();
 
 program
   .name("fileinbox")
   .description("CLI for the Fileinbox API")
-  .version("0.1.0")
+  .version(version)
   .option("--pretty", "Pretty-print JSON output")
   .hook("preAction", (thisCommand) => {
     const opts = thisCommand.opts();

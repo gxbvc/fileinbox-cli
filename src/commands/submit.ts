@@ -2,7 +2,7 @@ import { Command } from "commander";
 import fs from "fs";
 import path from "path";
 import mime from "mime-types";
-import { apiGet, apiPostMultipart } from "../api.js";
+import { apiGetPublic, apiPostMultipart } from "../api.js";
 import { success, error } from "../output.js";
 
 interface Question {
@@ -50,8 +50,10 @@ export function registerSubmitCommand(program: Command) {
     )
     .option("--access-code <code>", "Access code (if page requires one)")
     .action(async (slug, opts) => {
-      // 1. Fetch page to get questions
-      const pageResult = await apiGet(`/pages/${slug}`);
+      // 1. Fetch the page's questions (public, no token needed)
+      const pageResult = await apiGetPublic(`/pages/${slug}/submissions/new`, {
+        access_code: opts.accessCode,
+      });
       const questions: Question[] = pageResult.data.questions || [];
 
       const fileQuestions = questions.filter((q) => q.type === "files");

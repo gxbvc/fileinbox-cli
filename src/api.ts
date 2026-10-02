@@ -32,17 +32,30 @@ async function handleResponse(res: Response): Promise<any> {
   return json;
 }
 
-export async function apiGet(
-  path: string,
-  params?: Record<string, string>
-): Promise<any> {
+function apiUrl(path: string, params?: Record<string, string>): string {
   const url = new URL(`${getApiUrl()}/api/v1${path}`);
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       if (v !== undefined && v !== "") url.searchParams.set(k, v);
     }
   }
-  const res = await fetch(url.toString(), { headers: headers() });
+  return url.toString();
+}
+
+export async function apiGet(
+  path: string,
+  params?: Record<string, string>
+): Promise<any> {
+  const res = await fetch(apiUrl(path, params), { headers: headers() });
+  return handleResponse(res);
+}
+
+// For public endpoints that work without a token.
+export async function apiGetPublic(
+  path: string,
+  params?: Record<string, string>
+): Promise<any> {
+  const res = await fetch(apiUrl(path, params));
   return handleResponse(res);
 }
 
